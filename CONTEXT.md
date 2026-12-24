@@ -32,10 +32,10 @@ every pipeline register, forwarding path and stall comes from a `dbg_*` port on 
 - Phase 7 (views): DONE. L1 datapath SVG (`DatapathView`, values from a single-cycle run of the same program, `datapath.ts`),
   L3 hazard lab (`hazard-lab.ts`: 8 cases, each run on pipeline fwd/no-fwd and single-cycle), L4 programs comparison and data-memory
   heatmap (`programs-compare.ts`, `Heatmap`), light/dark theme toggle that restores its saved choice. 67 Vitest + 9 Playwright.
-- Phase 8 (landing and docs): BUILT on feat/phase-8-launch, not yet deployed. `/` has a live fib run in the hero; `/docs/*` has the
+- Phase 8 (landing and docs): DONE, live at https://tiny-cpu.vercel.app. `/` has a live fib run in the hero; `/docs/*` has the
   five pages (how it works, architecture, the pipeline, hazards, verification), each with a live `MiniRun` embed where it helps.
-  72 Vitest and 17 Playwright tests pass. Still to do: Vercel deploy (needs the user's go-ahead), the hero GIF/MP4, and the
-  CodeMirror editor, pass-by-pass replay and default-branch items that the plan lists under Phase 8.
+  72 Vitest and 17 Playwright tests pass. The demo video and its GIF teaser are in the README (`docs/media/`,
+  source in `video/`). Not built: the CodeMirror editor and pass-by-pass replay.
 - Phase 9 (FPGA, iCE40UP5K): DONE in simulation and synthesis. `fpga/ice40/fpga_top.sv` runs the pipelined core on a program
   preloaded into BRAM (`fpga/images/fib.*.hex`), prints the console over a 115200-baud UART, and shows the run on the LEDs.
   `bash fpga/ice40/build.sh`: 4958/5280 LCs (93%), 17/30 BRAM, 14.98 MHz post-route, no latches. `bash sim/run.sh fpga` decodes the
@@ -135,6 +135,8 @@ every pipeline register, forwarding path and stall comes from a `dbg_*` port on 
 - A branch switch whose tool call was interrupted did not happen; check `git branch --show-current` before building on it.
 - A `.gitignore` rule with a trailing comment is not an exception: git reads the comment as part of the pattern. Keep comments on
   their own lines (this hid the WASM binary from git until Phase 7's CI caught it).
+- Vercel builds from the repo root, so the root `vercel.json` is the live config; `web/vercel.json` applies only if `web/` is the
+  project root. Never mark `tiny_cpu.{mjs,wasm}` immutable: their names have no content hash, so browsers would keep an old engine.
 - An embedded run starts at cycle 1, so "Halted" appears only after stepping to the end. Tests must click "Go to end" first.
 
 ## Gotchas found in Phase 9
