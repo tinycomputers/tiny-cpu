@@ -459,7 +459,7 @@ cd web && pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
 ## 13. First week, concretely
 
-1. Create `deaneeth/tiny-cpu`; copy tiny-tpu's `.editorconfig`, `web/` config and the three
+1. Create `tinycomputers/tiny-cpu`; copy tiny-tpu's `.editorconfig`, `web/` config and the three
    workflow skeletons; write `CLAUDE.md`/`CONTEXT.md` with §2's decisions table.
 2. Port the spike (`counter.sv` → WASM → page) and get CI green.
 3. Write `iss.py` + `test_iss.py` (start with ADDI/ADD/LUI/JAL/BEQ/LW/SW and grow from there).
