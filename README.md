@@ -39,7 +39,7 @@
 
 ---
 
-![TinyCPU social card: a RISC-V CPU running in your browser](web/public/og-image.png)
+![Pause a CPU mid-instruction: instructions moving through the five pipeline stages of TinyCPU](web/public/og-image.png)
 
 **TinyCPU** is an open-source, educational **RISC-V processor** you can read, simulate, synthesize and watch run. The RTL is
 written in **SystemVerilog** and is verified against the official `riscv-tests` suite and an independent Python golden model.
@@ -47,7 +47,7 @@ The same hardware is compiled to **WebAssembly** with Verilator and Emscripten, 
 JavaScript re-implementation of the CPU sits between you and the design.
 
 > **Live:** [tiny-cpu.vercel.app](https://tiny-cpu.vercel.app). Write RV32I assembly, run it on either core, and step cycle by cycle.
-> **Part of the Tiny series:** [TinyGPU](https://github.com/tinycomputers/tiny-gpu), [TinyTPU](https://github.com/tinycomputers/tiny-tpu), [TinyCompiler](https://tiny-compiler.vercel.app), [TinyAttention](https://tiny-attention.vercel.app).
+> **Part of [Tiny Computers](https://tinycomputers.vercel.app):** [TinyGPU](https://github.com/tinycomputers/tiny-gpu), [TinyTPU](https://github.com/tinycomputers/tiny-tpu), [TinyCompiler](https://tiny-compiler.vercel.app), [TinyAttention](https://tiny-attention.vercel.app).
 
 ---
 
@@ -312,15 +312,15 @@ Run one example through the golden model: `cd sim && python -m golden.cli run ..
 
 ## 🧬 The Tiny series
 
-Each project is a small, verified, browser-runnable piece of computer hardware or hardware-software co-design.
+Part of [Tiny Computers](https://tinycomputers.vercel.app): real chips and the software that drives them, rebuilt small enough to read.
 
-| Project | What it is | Live |
+| Project | What it is | Try it |
 |:---|:---|:---|
-| [TinyCPU](https://github.com/tinycomputers/tiny-cpu) | A RISC-V RV32I CPU, single-cycle and 5-stage pipelined (this repo) | [tiny-cpu.vercel.app](https://tiny-cpu.vercel.app) |
-| [TinyGPU](https://github.com/tinycomputers/tiny-gpu) | A small SIMT GPU simulator: threads, registers, memory, instructions | [docs](https://tinycomputers.github.io/tiny-gpu/) |
-| [TinyTPU](https://github.com/tinycomputers/tiny-tpu) | A 4×4 systolic array in SystemVerilog, compiled to WebAssembly | [tiny-tpu.vercel.app](https://tiny-tpu.vercel.app) |
-| [TinyCompiler](https://github.com/tinycomputers/tiny-compiler) | One tensor program compiled to TinyGPU and TinyTPU, checked against numpy | [tiny-compiler.vercel.app](https://tiny-compiler.vercel.app) |
-| [TinyAttention](https://github.com/tinycomputers/tiny-attention) | A synthesizable FlashAttention engine, verified bit-exact | [tiny-attention.vercel.app](https://tiny-attention.vercel.app) |
+| [**tiny-gpu**](https://github.com/tinycomputers/tiny-gpu) | A GPU simulator in Python: threads, registers and memory you can watch | [Demo](https://tinycomputers.github.io/tiny-gpu/) |
+| [**tiny-tpu**](https://github.com/tinycomputers/tiny-tpu) | A 4×4 systolic array in SystemVerilog, running in the browser | [Visualizer](https://tiny-tpu.vercel.app/app) |
+| [**tiny-cpu**](https://github.com/tinycomputers/tiny-cpu) (this one) | A RISC-V CPU, single-cycle and five-stage pipelined, that you can stop at any clock | [Visualizer](https://tiny-cpu.vercel.app/app) |
+| [**tiny-attention**](https://github.com/tinycomputers/tiny-attention) | A FlashAttention engine in SystemVerilog, checked against a reference model | [Visualizer](https://tiny-attention.vercel.app/app) |
+| [**tiny-compiler**](https://github.com/tinycomputers/tiny-compiler) | One tensor program, compiled for tiny-gpu and tiny-tpu | [Compiler Explorer](https://tiny-compiler.vercel.app/app) |
 
 ## ❓ FAQ
 
