@@ -2,8 +2,8 @@
 
 > **A real, synthesizable RV32I RISC-V CPU in SystemVerilog, compiled to WebAssembly,
 > running your own assembly live in the browser.**
-> Third project in the series after [tiny-gpu](https://github.com/deaneeth/tiny-gpu) and
-> [tiny-tpu](https://github.com/deaneeth/tiny-tpu). It reuses tiny-tpu's toolchain one to one:
+> Third project in the series after [tiny-gpu](https://github.com/tinycomputers/tiny-gpu) and
+> [tiny-tpu](https://github.com/tinycomputers/tiny-tpu). It reuses tiny-tpu's toolchain one to one:
 > `rtl/*.sv → Verilator → C++ harness → Emscripten → web/public/tiny_cpu.wasm → React island → SVG`.
 
 Same rule as tiny-tpu: **nothing on screen is faked.** Every pipeline register, forwarding
