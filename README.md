@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="web/public/logo.svg" alt="TinyCPU logo: a chip with five pipeline stages" width="128" height="128" />
+  <img src="web/public/logo.svg" alt="TinyCPU logo" width="128" height="128" />
 
   <h1>TinyCPU</h1>
 

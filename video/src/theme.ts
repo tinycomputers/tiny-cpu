@@ -1,5 +1,5 @@
 // One theme for the whole video. Colors are the app's own tokens (web/src/styles/global.css) plus the five
-// pipeline-stage colors from the TinyCPU logo (web/public/logo.svg). Nothing else is inlined in components.
+// pipeline-stage colors from the social card (web/public/og-image.svg). Nothing else is inlined in components.
 import { Easing } from "remotion";
 
 export const theme = {
@@ -16,7 +16,7 @@ export const theme = {
     err: "#f85149",
     warn: "#d29922",
     active: "#1f2d3d",
-    // logo bars = the five pipeline stages IF ID EX MEM WB
+    // chip bars = the five pipeline stages IF ID EX MEM WB
     stage: ["#58a6ff", "#7ee787", "#d2a8ff", "#ffa657", "#ff7b72"],
     // GitHub-dark syntax colors for the SystemVerilog card
     syn: { keyword: "#ff7b72", type: "#79c0ff", fn: "#d2a8ff", comment: "#8b949e", num: "#79c0ff", str: "#a5d6ff", ident: "#c9d1d9" },

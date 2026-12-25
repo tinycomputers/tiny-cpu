@@ -8,7 +8,7 @@ them numbers produced by the real WebAssembly build of the RTL, so nothing on sc
 |---|---|
 | UI components | `../web/src/components/*` (via the `@web` alias in `remotion.config.ts`) |
 | CPU data | `scripts/gen-data.ts` runs the app's assembler and `web/public/tiny_cpu.mjs` and writes `src/data/run-data.json` |
-| Colors, fonts | the app's tokens (`web/src/styles/global.css`), Inter + JetBrains Mono, logo bar colors as the 5 pipeline stages |
+| Colors, fonts | the app's tokens (`web/src/styles/global.css`), Inter + JetBrains Mono, chip bar colors as the 5 pipeline stages |
 | Narration | `script/script.json` -> `scripts/make_voice.py` (Kokoro, local, Apache-2.0; male voice blend) |
 | Music + SFX | `scripts/make_music.py` (synthesized with numpy, 120 BPM; every scene cut lands on a beat) |
 | Timeline | `src/timing.json` (scene lengths come from the narration length, rounded up to whole beats) |

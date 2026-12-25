@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { theme, clampOpts } from "../theme";
 
-// Geometry copied from web/public/logo.svg (512 x 512): the three rows of five bars are a pipeline diagram,
+// Geometry copied from the chip in web/public/og-image.svg (512 x 512): the three rows of five bars are a pipeline diagram,
 // each row one instruction, shifted one stage to the right.
 const ROW_Y = [158.5, 229.1, 299.8];
 const ROW_X0 = [153.6, 183.9, 214.2];
