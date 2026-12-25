@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#0d1117"/>
-  <rect x="8" y="8" width="16" height="16" rx="2.5" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
-  <rect x="10.5" y="10.5" width="4" height="4" rx="0.8" fill="#58a6ff"/>
-  <rect x="15" y="12.5" width="4" height="4" rx="0.8" fill="#7ee787"/>
-  <rect x="19.5" y="14.5" width="4" height="4" rx="0.8" fill="#d2a8ff"/>
-  <rect x="10.5" y="17.5" width="4" height="4" rx="0.8" fill="#ffa657" opacity="0.7"/>
-  <rect x="15" y="19.5" width="4" height="4" rx="0.8" fill="#ff7b72" opacity="0.7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>TinyCPU</title>
+  <rect width="64" height="64" rx="14" fill="#a6e3d1"/>
+  <path transform="translate(12.39 10.88) scale(0.7543)" fill="#17292e" d="M12 0H28V14H46V29H28V35A4 4 0 0 0 32 39H33V56H32A20 20 0 0 1 12 36V29H0V14H12ZM38 42H52V56H38Z"/>
 </svg>

@@ -2,13 +2,20 @@
 
     python3 web/scripts/make_logo.py
 
-The mark is a chip with pins on four sides. Inside it, three instructions move through five pipeline stages, each one
-a step to the right of the one above: the overlap a pipeline gives you. The stage colours are the same in the app.
+The mark is the Tiny Computers logo: a "t" whose foot breaks into smaller and smaller cells. The favicon has one cell so
+that it stays readable at 16 px. The social card shows a chip where three instructions move through five pipeline stages,
+each one a step to the right of the one above. The stage colours are the same in the app.
 """
 
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "public"
+BRAND_BG = "#a6e3d1"
+BRAND_INK = "#17292e"
+MARK = "M12 0H28V14H46V29H28V36A4 4 0 0 0 32 40H34V56H32A20 20 0 0 1 12 36V29H0V14H12ZM38 45H49V56H38ZM52 49H59V56H52Z"  # 59 x 56
+MARK_SMALL = (
+    "M12 0H28V14H46V29H28V35A4 4 0 0 0 32 39H33V56H32A20 20 0 0 1 12 36V29H0V14H12ZM38 42H52V56H38Z"  # 52 x 56
+)
 BG = "#0d1117"
 BODY = "#161b22"
 EDGE = "#30363d"
@@ -45,28 +52,24 @@ def pins() -> str:
     return f'<g stroke="{PIN}" stroke-width="13" stroke-linecap="round" opacity="0.85">{"".join(parts)}</g>'
 
 
-def mark(size: int = 512, rounded: bool = True) -> str:
-    bg_rx = 96 if rounded else 0
+def mark(size: int = 512) -> str:
+    k = 512 * 0.62 / 59
+    x, y = (512 - 59 * k) / 2, (512 - 56 * k) / 2
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="{size}" height="{size}">
-  <rect width="512" height="512" rx="{bg_rx}" fill="{BG}"/>
-  {pins()}
-  <rect x="112" y="112" width="288" height="288" rx="26" fill="{BODY}" stroke="{EDGE}" stroke-width="6"/>
-  <rect x="136" y="136" width="240" height="240" rx="14" fill="none" stroke="{PIN}" stroke-opacity="0.35" stroke-width="3"/>
-  {pipeline_cells(150, 150, 212)}
+  <title>TinyCPU</title>
+  <rect width="512" height="512" rx="112" fill="{BRAND_BG}"/>
+  <path transform="translate({x:.2f} {y:.2f}) scale({k:.4f})" fill="{BRAND_INK}" d="{MARK}"/>
 </svg>
 """
 
 
 def favicon() -> str:
-    # Simpler at 32 px: a chip with one bright diagonal of stages.
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="{BG}"/>
-  <rect x="8" y="8" width="16" height="16" rx="2.5" fill="{BODY}" stroke="{PIN}" stroke-width="1.6"/>
-  <rect x="10.5" y="10.5" width="4" height="4" rx="0.8" fill="{STAGES[0]}"/>
-  <rect x="15" y="12.5" width="4" height="4" rx="0.8" fill="{STAGES[1]}"/>
-  <rect x="19.5" y="14.5" width="4" height="4" rx="0.8" fill="{STAGES[2]}"/>
-  <rect x="10.5" y="17.5" width="4" height="4" rx="0.8" fill="{STAGES[3]}" opacity="0.7"/>
-  <rect x="15" y="19.5" width="4" height="4" rx="0.8" fill="{STAGES[4]}" opacity="0.7"/>
+    k = 64 * 0.66 / 56
+    x, y = (64 - 52 * k) / 2, (64 - 56 * k) / 2
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>TinyCPU</title>
+  <rect width="64" height="64" rx="14" fill="{BRAND_BG}"/>
+  <path transform="translate({x:.2f} {y:.2f}) scale({k:.4f})" fill="{BRAND_INK}" d="{MARK_SMALL}"/>
 </svg>
 """
 
