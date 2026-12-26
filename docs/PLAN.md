@@ -2,8 +2,8 @@
 
 > **A real, synthesizable RV32I RISC-V CPU in SystemVerilog, compiled to WebAssembly,
 > running your own assembly live in the browser.**
-> Third project in the series after [tiny-gpu](https://github.com/deaneeth/tiny-gpu) and
-> [tiny-tpu](https://github.com/deaneeth/tiny-tpu). It reuses tiny-tpu's toolchain one to one:
+> Third project in the series after [tiny-gpu](https://github.com/tinycomputers/tiny-gpu) and
+> [tiny-tpu](https://github.com/tinycomputers/tiny-tpu). It reuses tiny-tpu's toolchain one to one:
 > `rtl/*.sv → Verilator → C++ harness → Emscripten → web/public/tiny_cpu.wasm → React island → SVG`.
 
 Same rule as tiny-tpu: **nothing on screen is faked.** Every pipeline register, forwarding
@@ -461,7 +461,7 @@ cd web && pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
 ## 13. First week, concretely
 
-1. Create `deaneeth/tiny-cpu`; copy tiny-tpu's `.editorconfig`, `web/` config and the three
+1. Create `tinycomputers/tiny-cpu`; copy tiny-tpu's `.editorconfig`, `web/` config and the three
    workflow skeletons; write `CLAUDE.md`/`CONTEXT.md` with §2's decisions table.
 2. Port the spike (`counter.sv` → WASM → page) and get CI green.
 3. Write `iss.py` + `test_iss.py` (start with ADDI/ADD/LUI/JAL/BEQ/LW/SW and grow from there).

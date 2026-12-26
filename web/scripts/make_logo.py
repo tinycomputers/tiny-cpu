@@ -1,4 +1,4 @@
-"""Writes the TinyCPU logo marks as SVG: the square mark (logo.svg), the favicon, and the social card art.
+"""Writes the TinyCPU logo marks as SVG: the square mark (logo.svg) and the favicon.
 
     python3 web/scripts/make_logo.py
 
@@ -71,49 +71,11 @@ def favicon() -> str:
 """
 
 
-def social() -> str:
-    """The 1200x630 social card (Open Graph and Twitter), rendered to PNG by render_social.sh."""
-    chips = ["RV32I", "SystemVerilog", "WebAssembly", "Verilator"]
-    chip_svg = []
-    x = 0
-    for c in chips:
-        w = 28 + len(c) * 10
-        chip_svg.append(
-            f'<g transform="translate({x:.0f} 0)"><rect width="{w:.0f}" height="46" rx="23" fill="{BODY}" '
-            f'stroke="{EDGE}" stroke-width="2"/><text x="{w / 2:.0f}" y="30" text-anchor="middle" '
-            f'font-size="18" fill="#c9d1d9" font-family="Inter, DejaVu Sans, sans-serif">{c}</text></g>'
-        )
-        x += w + 12
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="{BG}"/>
-  <defs>
-    <radialGradient id="glow" cx="0.25" cy="0.5" r="0.6">
-      <stop offset="0" stop-color="#58a6ff" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#58a6ff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <g transform="translate(70 130) scale(0.82)">
-    <rect width="512" height="512" rx="96" fill="{BG}" stroke="{EDGE}" stroke-width="4"/>
-    {pins()}
-    <rect x="112" y="112" width="288" height="288" rx="26" fill="{BODY}" stroke="{EDGE}" stroke-width="6"/>
-    <rect x="136" y="136" width="240" height="240" rx="14" fill="none" stroke="{PIN}" stroke-opacity="0.35" stroke-width="3"/>
-    {pipeline_cells(150, 150, 212)}
-  </g>
-  <text x="520" y="250" font-size="104" font-weight="700" fill="#e6edf3" font-family="Inter, DejaVu Sans, sans-serif">TinyCPU</text>
-  <text x="524" y="318" font-size="28" fill="#8b949e" font-family="Inter, DejaVu Sans, sans-serif">A real RISC-V CPU, running in your browser</text>
-  <g transform="translate(524 370)">{"".join(chip_svg)}</g>
-  <text x="524" y="520" font-size="24" fill="#58a6ff" font-family="Inter, DejaVu Sans, sans-serif">tiny-cpu.vercel.app</text>
-</svg>
-"""
-
-
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "logo.svg").write_text(mark(512))
     (OUT / "favicon.svg").write_text(favicon())
-    (OUT / "og-image.svg").write_text(social())
-    print("wrote logo.svg, favicon.svg and og-image.svg in", OUT)
+    print("wrote logo.svg and favicon.svg in", OUT)
 
 
 if __name__ == "__main__":
